@@ -1,0 +1,23 @@
+# Publishes a version. Push a branch called upload/<version> that holds notes/<version>.md and the files in files/: they become a
+# release, and the branch is deleted, so that the big files never stay in the history.
+name: Publish a version
+on:
+  push:
+    branches: ["upload/**"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${GITHUB_REF_NAME#upload/}"
+          (cd files && sha256sum * | tee ../SHA256.txt)
+          { cat "notes/$V.md"; printf '\n<details><summary>Checksums (SHA-256)</summary>\n\n```\n'; cat SHA256.txt; printf '```\n</details>\n'; } > body.md
+          gh release create "v$V" files/* --target main --title "Heat Run $V Alpha" --notes-file body.md
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
