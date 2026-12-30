@@ -37,10 +37,6 @@ Most of them can be changed in the settings. The game speaks English, 中文, �
 
 ![The motorcycle](img/motorcycle.png)
 
-## Tell us
-
-Which car did you like best, and why? What annoyed you? If you changed a car with F2, the *Copy* button gives you the numbers to paste.
-
 ## 中文
 
 《HEAT RUN》是一款俯视角警车追逐游戏，舞台是 1992 年 12 月（昭和 67 年）的东京。目前是测试版。
