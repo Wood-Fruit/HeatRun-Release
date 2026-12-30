@@ -1,5 +1,5 @@
 # Publishes a version. Push a branch called upload/<version> that holds notes/<version>.md and the files in files/: they become a
-# release, and the branch is deleted, so that the big files never stay in the history.
+# release, or are added to it if there is one already, and the branch is deleted, so that the big files never stay in the history.
 name: Publish a version
 on:
   push:
@@ -19,5 +19,13 @@ jobs:
           V="${GITHUB_REF_NAME#upload/}"
           (cd files && sha256sum * | tee ../SHA256.txt)
           { cat "notes/$V.md"; printf '\n<details><summary>Checksums (SHA-256)</summary>\n\n```\n'; cat SHA256.txt; printf '```\n</details>\n'; } > body.md
-          gh release create "v$V" files/* --target main --title "Heat Run $V Alpha" --notes-file body.md
+          if gh release view "v$V" > /dev/null 2>&1; then
+            gh release upload "v$V" files/* --clobber
+            mkdir all && gh release download "v$V" --dir all
+            (cd all && sha256sum * | tee ../SHA256.txt)
+            { cat "notes/$V.md"; printf '\n<details><summary>Checksums (SHA-256)</summary>\n\n```\n'; cat SHA256.txt; printf '```\n</details>\n'; } > body.md
+            gh release edit "v$V" --notes-file body.md
+          else
+            gh release create "v$V" files/* --target main --title "Heat Run $V Alpha" --notes-file body.md
+          fi
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
