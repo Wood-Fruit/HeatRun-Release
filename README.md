@@ -27,10 +27,11 @@ This is an **alpha**: things change with every version, and some are rough. This
 | Handbrake | Left Shift | A |
 | Slow motion | hold Left Alt | X |
 | Supercharge, 3 a night | Space | Y |
-| Pager | Left Ctrl | B |
+| Map, and in a raid the trunk (when stopped) | Tab | D-pad down |
 | Shift by hand | A up, Z down | shoulder buttons |
-| Automatic or manual | M | Back |
+| Settings: manual gearbox, language, screen | O | Y |
 | Tune the car while you drive | F2 | |
+| Photo mode | F9 | |
 | Help, on the title screen | H | |
 
 Most of them can be changed in the settings. The game speaks English, 中文, 日本語 and русский.
